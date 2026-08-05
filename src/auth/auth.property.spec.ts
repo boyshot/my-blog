@@ -52,9 +52,9 @@ describe('Feature: simple-blog, Property 12: Invalid login credentials always re
   it('Property 12: any (username, password) pair that is not the exact admin credentials returns HTTP 401', async () => {
     await fc.assert(
       fc.asyncProperty(
-        fc.tuple(fc.string(), fc.string()).filter(
-          ([u, p]) => u !== ADMIN_USERNAME || p !== ADMIN_PASSWORD,
-        ),
+        fc
+          .tuple(fc.string(), fc.string())
+          .filter(([u, p]) => u !== ADMIN_USERNAME || p !== ADMIN_PASSWORD),
         async ([username, password]) => {
           const response = await request(app.getHttpServer())
             .post('/auth/login')

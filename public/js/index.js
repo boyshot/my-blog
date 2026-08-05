@@ -125,7 +125,6 @@ async function loadPosts() {
 
   } catch (err) {
     renderError(container, 'Unable to reach the server.');
-    console.error('[index.js] Failed to fetch posts:', err);
   }
 }
 

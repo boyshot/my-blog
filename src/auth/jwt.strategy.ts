@@ -12,7 +12,10 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  async validate(payload: { sub: string; username: string }) {
+  async validate(payload: {
+    sub: string;
+    username: string;
+  }): Promise<{ userId: string; username: string }> {
     return { userId: payload.sub, username: payload.username };
   }
 }

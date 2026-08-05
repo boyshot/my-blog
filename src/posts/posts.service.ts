@@ -4,13 +4,7 @@ import { Repository } from 'typeorm';
 import { Post } from './post.entity';
 import { CreatePostDto } from './dto/create-post.dto';
 import { UpdatePostDto } from './dto/update-post.dto';
-
-export interface PostSummary {
-  id: number;
-  title: string;
-  createdAt: Date;
-  summary: string;
-}
+import { PostSummary } from './dto/post-summary.dto';
 
 @Injectable()
 export class PostsService {
@@ -28,7 +22,7 @@ export class PostsService {
       id: post.id,
       title: post.title,
       createdAt: post.createdAt,
-      summary: post.body.slice(0, 200),
+      summary: (post.body ?? '').slice(0, 200),
     }));
   }
 

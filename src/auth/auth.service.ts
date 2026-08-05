@@ -9,6 +9,10 @@ export class AuthService {
     const adminUsername = process.env.ADMIN_USERNAME;
     const adminPassword = process.env.ADMIN_PASSWORD;
 
+    if (!adminUsername || !adminPassword) {
+      throw new Error('Missing required environment variables: ADMIN_USERNAME or ADMIN_PASSWORD');
+    }
+
     if (username !== adminUsername || password !== adminPassword) {
       throw new UnauthorizedException('Invalid credentials');
     }
