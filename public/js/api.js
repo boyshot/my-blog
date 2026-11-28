@@ -9,7 +9,7 @@
 
 const API_BASE_URL =
   (typeof window !== 'undefined' && window.__API_BASE_URL) ||
-  'http://localhost:3000';
+  '';
 
 /** Key used to store the JWT in localStorage */
 const JWT_KEY = 'access_token';

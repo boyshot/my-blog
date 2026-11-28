@@ -14,12 +14,12 @@ import { apiFetch } from './api.js';
 // ---------------------------------------------------------------------------
 
 /**
- * Format an ISO date string into a human-readable local date/time.
+ * Format an ISO date string into a human-readable local date/time in Portuguese.
  * @param {string} iso
  * @returns {string}
  */
 function formatDate(iso) {
-  return new Date(iso).toLocaleString(undefined, {
+  return new Date(iso).toLocaleString('pt-BR', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -53,11 +53,33 @@ function escapeHtml(str) {
 function renderPost(post) {
   const container = document.getElementById('post-container');
   container.innerHTML = `
-    <h1 class="mb-1">${escapeHtml(post.title)}</h1>
-    <p class="text-muted small mb-4">
-      <time datetime="${escapeHtml(post.createdAt)}">${formatDate(post.createdAt)}</time>
-    </p>
-    <div class="post-body lh-lg">${escapeHtml(post.body).replace(/\n/g, '<br />')}</div>
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-10 mb-8 overflow-hidden">
+      <div class="flex items-center gap-2 text-xs font-semibold text-blue-600 mb-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+          </svg>
+          Publicação Oficial
+        </span>
+        <span class="text-slate-300">•</span>
+        <time datetime="${escapeHtml(post.createdAt)}" class="text-slate-500 font-normal flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          ${formatDate(post.createdAt)}
+        </time>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
+        ${escapeHtml(post.title)}
+      </h1>
+
+      <div class="w-full h-px bg-slate-100 my-6"></div>
+
+      <div class="text-slate-700 leading-relaxed text-base sm:text-lg whitespace-pre-line space-y-4 font-normal">
+        ${escapeHtml(post.body)}
+      </div>
+    </div>
   `;
 }
 
@@ -69,18 +91,41 @@ function renderComments(comments) {
   const container = document.getElementById('comments-container');
 
   if (comments.length === 0) {
-    container.innerHTML = '<p class="text-muted">No comments yet. Be the first!</p>';
+    container.innerHTML = `
+      <div class="text-center py-10 px-4 bg-white rounded-2xl border border-dashed border-slate-300">
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-3 border border-blue-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+        </div>
+        <p class="text-sm font-semibold text-slate-700">Ainda não há comentários</p>
+        <p class="text-xs text-slate-500 mt-1">Seja a primeira pessoa a compartilhar seus pensamentos sobre este artigo!</p>
+      </div>
+    `;
     return;
   }
 
   const items = comments
     .map(
       (c) => `
-      <article class="border rounded p-3 mb-3">
-        <p class="mb-1">${escapeHtml(c.body).replace(/\n/g, '<br />')}</p>
-        <footer class="text-muted small">
-          <time datetime="${escapeHtml(c.createdAt)}">${formatDate(c.createdAt)}</time>
-        </footer>
+      <article class="bg-white border border-slate-200/90 rounded-2xl p-5 mb-4 shadow-sm transition-all flex items-start gap-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-100 to-indigo-100 border border-blue-200 text-blue-700 flex items-center justify-center font-bold text-sm flex-shrink-0">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+        </div>
+        <div class="flex-grow">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-bold text-slate-900">Leitor</span>
+            <time datetime="${escapeHtml(c.createdAt)}" class="text-xs text-slate-400 flex items-center gap-1">
+              <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              ${formatDate(c.createdAt)}
+            </time>
+          </div>
+          <p class="text-slate-700 text-sm leading-relaxed">${escapeHtml(c.body).replace(/\n/g, '<br />')}</p>
+        </div>
       </article>
     `,
     )
@@ -96,8 +141,17 @@ function renderComments(comments) {
 function renderPostError(message) {
   const container = document.getElementById('post-container');
   container.innerHTML = `
-    <div class="alert alert-danger" role="alert">
-      <strong>Error:</strong> ${escapeHtml(message)}
+    <div class="p-6 bg-rose-50 border border-rose-200 rounded-2xl text-rose-800 flex items-start gap-4 shadow-sm" role="alert">
+      <svg class="w-6 h-6 text-rose-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+      </svg>
+      <div>
+        <h4 class="font-bold text-rose-900 text-base">Não foi possível carregar a publicação</h4>
+        <p class="text-sm text-rose-700 mt-1">${escapeHtml(message)}</p>
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-800 underline mt-3 hover:text-rose-900">
+          ← Voltar para a página inicial
+        </a>
+      </div>
     </div>
   `;
 }
@@ -116,17 +170,17 @@ async function loadPost(postId) {
   try {
     response = await apiFetch(`/posts/${postId}`);
   } catch {
-    renderPostError('Could not connect to the server. Please try again later.');
+    renderPostError('Não foi possível conectar ao servidor. Tente novamente mais tarde.');
     return null;
   }
 
   if (response.status === 404) {
-    renderPostError('Post not found.');
+    renderPostError('Publicação não encontrada ou removida.');
     return null;
   }
 
   if (!response.ok) {
-    let errorMessage = `Server error (${response.status}).`;
+    let errorMessage = `Erro no servidor (${response.status}).`;
     try {
       const data = await response.json();
       if (data && data.message) {
@@ -204,14 +258,20 @@ function initCommentForm(postId) {
 
     // Client-side validation — body must not be empty
     if (!body) {
-      setCommentBodyError('Comment cannot be empty.');
+      setCommentBodyError('O comentário não pode ser vazio.');
       textarea.focus();
       return;
     }
 
     // Disable submit while request is in flight
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Posting…';
+    submitBtn.innerHTML = `
+      <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+      <span>Publicando...</span>
+    `;
 
     let response;
     try {
@@ -220,17 +280,27 @@ function initCommentForm(postId) {
         body: JSON.stringify({ body }),
       });
     } catch {
-      setApiError('Could not connect to the server. Please try again later.');
+      setApiError('Não foi possível conectar ao servidor. Tente novamente mais tarde.');
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Post comment';
+      submitBtn.innerHTML = `
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+        </svg>
+        <span>Publicar Comentário</span>
+      `;
       return;
     }
 
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Post comment';
+    submitBtn.innerHTML = `
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+      </svg>
+      <span>Publicar Comentário</span>
+    `;
 
     if (!response.ok) {
-      let errorMessage = `Failed to post comment (${response.status}).`;
+      let errorMessage = `Erro ao publicar comentário (${response.status}).`;
       try {
         const data = await response.json();
         if (data && data.message) {
@@ -258,8 +328,7 @@ function initCommentForm(postId) {
     try {
       refreshResponse = await apiFetch(`/posts/${postId}`);
     } catch {
-      // Best-effort: if the refresh fails, show a soft message but don't fail
-      setApiError('Comment posted, but the comments list could not be refreshed.');
+      setApiError('Comentário publicado, mas a lista de comentários não pôde ser atualizada automaticamente.');
       return;
     }
 
@@ -289,18 +358,16 @@ async function init() {
 
   const postId = Number(idParam);
   if (!Number.isInteger(postId) || postId <= 0) {
-    renderPostError('Invalid post ID.');
+    renderPostError('ID de publicação inválido.');
     return;
   }
 
-  // Update page title once we have a candidate ID (will be refined after fetch)
-  document.title = 'Post — Simple Blog';
+  document.title = 'Publicação — DevBlog';
 
   const post = await loadPost(postId);
 
   if (post) {
-    // Update browser title with real post title
-    document.title = `${post.title} — Simple Blog`;
+    document.title = `${post.title} — DevBlog`;
     initCommentForm(postId);
   }
 }

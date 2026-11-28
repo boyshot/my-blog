@@ -1,175 +1,287 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel — Blog</title>
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-    crossorigin="anonymous"
-  />
-  <style>
-    body {
-      background-color: #f8f9fa;
+  <title>Painel Administrativo — DevBlog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+              950: '#0f172a',
+            }
+          }
+        }
+      }
     }
-    .post-card {
-      transition: box-shadow 0.2s ease-in-out;
-    }
-    .post-card:hover {
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-    }
-    .comment-item {
-      background-color: #f8f9fa;
-      border-radius: 0.375rem;
-    }
-    .edit-form {
-      background-color: #fff3cd;
-      border-radius: 0.375rem;
-    }
-  </style>
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
-  <header class="bg-white border-bottom mb-4 py-3">
-    <div class="container">
-      <div class="d-flex justify-content-between align-items-center">
-        <h1 class="h3 mb-0 fw-bold">
-          <a href="index.html" class="text-decoration-none text-dark">Blog</a>
-          <span class="text-muted fs-6 ms-2">/ Admin</span>
-        </h1>
-        <button
-          id="logout-btn"
-          class="btn btn-sm btn-outline-danger d-none"
-          type="button"
-          aria-label="Log out"
-        >
-          Log out
-        </button>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
+  <!-- Header / Navigation -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 via-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-lg font-extrabold tracking-tight text-slate-900 flex items-center gap-1.5">
+              DevBlog <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-blue-100 text-blue-800">Admin</span>
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 -mt-1 tracking-wide uppercase">Painel de Gestão</span>
+          </div>
+        </a>
+
+        <!-- Logout button (hidden during login) -->
+        <div class="flex items-center gap-3">
+          <a
+            href="index.html"
+            class="text-sm font-medium text-slate-600 hover:text-blue-600 px-3 py-1.5 rounded-lg transition-colors"
+          >
+            Ver Blog
+          </a>
+          <button
+            id="logout-btn"
+            class="d-none inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-all duration-200"
+            type="button"
+            aria-label="Encerrar sessão"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+            </svg>
+            <span>Sair</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="container pb-5">
+  <!-- Main Container -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
-    <!-- ===== Login section ===== -->
-    <section id="login-section" aria-label="Admin login">
-      <div class="row justify-content-center">
-        <div class="col-sm-10 col-md-6 col-lg-4">
-          <div class="card shadow-sm">
-            <div class="card-body p-4">
-              <h2 class="card-title h5 mb-3">Admin Login</h2>
-
-              <div id="login-error" class="alert alert-danger d-none" role="alert" aria-live="assertive"></div>
-
-              <form id="login-form" novalidate>
-                <div class="mb-3">
-                  <label for="username" class="form-label">Username</label>
-                  <input
-                    type="text"
-                    id="username"
-                    name="username"
-                    class="form-control"
-                    autocomplete="username"
-                    required
-                    aria-required="true"
-                  />
-                </div>
-                <div class="mb-3">
-                  <label for="password" class="form-label">Password</label>
-                  <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    class="form-control"
-                    autocomplete="current-password"
-                    required
-                    aria-required="true"
-                  />
-                </div>
-                <button type="submit" class="btn btn-primary w-100" id="login-submit-btn">
-                  Log in
-                </button>
-              </form>
+    <!-- ===== 1. LOGIN SECTION ===== -->
+    <section id="login-section" aria-label="Login administrativo" class="py-12">
+      <div class="max-w-md mx-auto">
+        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden p-8 sm:p-10">
+          <div class="text-center mb-8">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-500/25">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+              </svg>
             </div>
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Acesso Administrativo</h2>
+            <p class="text-sm text-slate-500 mt-1">Informe as credenciais para gerenciar o blog</p>
           </div>
-        </div>
-      </div>
-    </section>
-    <!-- /login-section -->
 
-    <!-- ===== Admin section ===== -->
-    <section id="admin-section" class="d-none" aria-label="Admin panel">
+          <!-- Error Alert Banner -->
+          <div id="login-error" class="d-none p-4 mb-6 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium flex items-center gap-3" role="alert" aria-live="assertive"></div>
 
-      <!-- Global feedback banner -->
-      <div id="admin-feedback" class="alert d-none mb-4" role="alert" aria-live="polite"></div>
-
-      <!-- Create Post -->
-      <div class="card shadow-sm mb-4">
-        <div class="card-header">
-          <h2 class="h5 mb-0">Create Post</h2>
-        </div>
-        <div class="card-body">
-          <form id="create-post-form" novalidate>
-            <div class="mb-3">
-              <label for="new-post-title" class="form-label">Title <span aria-hidden="true">*</span></label>
-              <input
-                type="text"
-                id="new-post-title"
-                name="title"
-                class="form-control"
-                required
-                aria-required="true"
-                placeholder="Post title"
-              />
-              <div class="invalid-feedback">Title is required.</div>
+          <form id="login-form" novalidate class="space-y-5">
+            <div>
+              <label for="username" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Usuário</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="username"
+                  name="username"
+                  class="w-full rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all"
+                  autocomplete="username"
+                  placeholder="admin"
+                  required
+                  aria-required="true"
+                />
+              </div>
             </div>
-            <div class="mb-3">
-              <label for="new-post-body" class="form-label">Body <span aria-hidden="true">*</span></label>
-              <textarea
-                id="new-post-body"
-                name="body"
-                class="form-control"
-                rows="6"
-                required
-                aria-required="true"
-                placeholder="Write your post here…"
-              ></textarea>
-              <div class="invalid-feedback">Body is required.</div>
+
+            <div>
+              <label for="password" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Senha</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                  </svg>
+                </span>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="w-full rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all"
+                  autocomplete="current-password"
+                  placeholder="••••••••"
+                  required
+                  aria-required="true"
+                />
+              </div>
             </div>
-            <button type="submit" class="btn btn-success" id="create-post-btn">
-              Publish post
+
+            <button
+              type="submit"
+              class="w-full mt-2 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-lg shadow-blue-500/25 transition-all duration-200 active:scale-98"
+              id="login-submit-btn"
+            >
+              <span>Entrar no Painel</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
             </button>
           </form>
         </div>
       </div>
+    </section>
 
-      <!-- Posts list -->
-      <div class="card shadow-sm">
-        <div class="card-header d-flex justify-content-between align-items-center">
-          <h2 class="h5 mb-0">All Posts</h2>
-          <button class="btn btn-sm btn-outline-secondary" id="refresh-posts-btn" type="button" aria-label="Refresh posts list">
-            Refresh
+    <!-- ===== 2. ADMIN DASHBOARD SECTION ===== -->
+    <section id="admin-section" class="d-none space-y-8" aria-label="Painel de administração">
+
+      <!-- Global feedback banner -->
+      <div id="admin-feedback" class="d-none" role="alert" aria-live="polite"></div>
+
+      <!-- Create Post Card -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-white">Criar Nova Publicação</h2>
+            <p class="text-xs text-slate-300">Escreva e publique um novo artigo no blog</p>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <form id="create-post-form" novalidate class="space-y-5">
+            <div>
+              <label for="new-post-title" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                Título do Artigo <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="new-post-title"
+                name="title"
+                class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all font-medium"
+                required
+                aria-required="true"
+                placeholder="Ex: Introdução a Microsserviços com NestJS"
+              />
+              <div class="invalid-feedback text-rose-600 text-xs mt-1.5 font-medium">O título é obrigatório.</div>
+            </div>
+
+            <div>
+              <label for="new-post-body" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                Conteúdo do Artigo <span class="text-rose-500">*</span>
+              </label>
+              <textarea
+                id="new-post-body"
+                name="body"
+                rows="7"
+                class="w-full rounded-xl border border-slate-300 p-4 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all font-normal leading-relaxed resize-y"
+                required
+                aria-required="true"
+                placeholder="Escreva aqui o conteúdo completo da sua publicação..."
+              ></textarea>
+              <div class="invalid-feedback text-rose-600 text-xs mt-1.5 font-medium">O conteúdo é obrigatório.</div>
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button
+                type="submit"
+                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-500/20 transition-all active:scale-95"
+                id="create-post-btn"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                <span>Publicar Artigo</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Posts Management List -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Gerenciar Artigos</h2>
+              <p class="text-xs text-slate-500">Edite conteúdos, gerencie posts e modere comentários</p>
+            </div>
+          </div>
+
+          <button
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors"
+            id="refresh-posts-btn"
+            type="button"
+            aria-label="Atualizar lista"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            <span>Atualizar</span>
           </button>
         </div>
-        <div class="card-body">
-          <div id="posts-list" aria-live="polite" aria-label="Posts">
-            <!-- Post cards are injected here by admin.js -->
-            <p class="text-muted text-center py-3" id="posts-loading">Loading posts…</p>
+
+        <div class="p-6">
+          <div id="posts-list" aria-live="polite" aria-label="Lista de artigos" class="space-y-3">
+            <!-- Populated by admin.js -->
+            <p class="text-slate-500 text-center py-6 text-sm" id="posts-loading">Carregando artigos...</p>
           </div>
         </div>
       </div>
 
     </section>
-    <!-- /admin-section -->
 
   </main>
 
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmT4nSS4bpDYPB5/cBNjTFP+GBKz"
-    crossorigin="anonymous"
-  ></script>
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-auto py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2 text-sm text-slate-500">
+        <span class="font-bold text-slate-800">DevBlog</span>
+        <span>•</span>
+        <span>Painel Administrativo com Tailwind CSS</span>
+      </div>
+      <div class="text-xs text-slate-400">
+        Design moderno em tons de azul profissional
+      </div>
+    </div>
+  </footer>
+
   <script type="module" src="js/admin.js"></script>
 </body>
 </html>

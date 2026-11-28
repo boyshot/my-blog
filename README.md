@@ -26,7 +26,7 @@ API REST de blog simples construída com **NestJS**, **TypeORM** e **PostgreSQL*
 | ORM          | TypeORM 0.3                   |
 | Autenticação | JWT + Passport                |
 | Validação    | class-validator               |
-| Frontend     | HTML/JS estático              |
+| Frontend     | HTML5, JavaScript (ESM) & Tailwind CSS |
 
 ---
 
